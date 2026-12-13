@@ -1,0 +1,6 @@
+# A separate test of removing the perturbation
+
+The initial comparison favored dropping the exponential perturbation entirely at practical budgets. This follow-up tests whether the result survives changes in observation laws, gaps, horizons and arm counts. All seven policies are unchanged. A different author was asked to prepare the new tasks without consulting the earlier results. K need not be a power of two. The exponential algorithm duplicates the first arm when padding to a power of two, which can affect practical behavior. The Pareto algorithm uses ceilings in its pool sizes.
+
+The primary contrast is zero perturbation minus persistent exponential perturbation. The fixed and fresh versions and a fully deterministic ranking rule all use the same observation budget. The code still randomizes sample slots in the zero-perturbation variant. Record means, tails and hits and the original diagnostic contrasts with the original stratified bootstrap. Reverse signs and interval endpoints to report the primary contrast. Investigate both directions of change. These measures describe compact policies only. No parameters are changed before this follow-up. The existing experimental plan defines all scoring rules and a path comprises one draw at every calendar time and label.
+

@@ -1,0 +1,5 @@
+panel,policy,total,eligible,old_index,old_distinct_value,empty_with_latest,ambiguous
+fixed,Cedar,221184,161638,10553,8193,4708,0
+fixed,Iris,221184,163503,7952,5498,5468,0
+responsive,Cedar,221184,215232,7782,2962,6456,0
+responsive,Iris,221184,217895,8460,2966,8218,0

@@ -1,0 +1,21 @@
+records/roles.json: OK
+records/lock.md: OK
+records/design.md: OK
+base.hpp: OK
+challenge.md: OK
+../BUCKET.md: OK
+records/cedar_draft.hpp: OK
+records/cedar_draft.md: OK
+records/iris_draft.hpp: OK
+records/iris_draft.md: OK
+cedar.hpp: OK
+cedar.md: OK
+iris.hpp: OK
+iris.md: OK
+controls.hpp: OK
+engine.cpp: OK
+run.py: OK
+validate.py: OK
+budget.py: OK
+analyze.py: OK
+Exact replay for all actions, observations, probabilities and mechanism counts.

@@ -1,0 +1,45 @@
+# Audit of the predictable-noise proofs
+
+I checked the finite-arm index and testing arguments, the variable-precision queue, the low-noise cloud policy, the cache and the packing lower bounds. I found no change to the claimed orders. The important implementation choice is to use one routing threshold across all three upper-bound procedures. The details below also cover partially completed, interleaved batches.
+
+## Matching the regimes and the cutoffs
+
+For \(V=0\) use the common-proxy theorem with zero noise. In particular, on a finite cloud with \(T>N\), its deeper terminal scale avoids paying \(TB N^{-1/p}\). For \(V>0\), use \(H=\min(T,N)\), \(b_H=BH^{-1/p}\), \(D=BH^{(1-1/p)_+}\) and \(w=B^{p/(p+2)}(V/T^2)^{1/(p+2)}\). Here \(w\) is the uncapped continuum noise scale. Spatial depths are nonnegative integers.
+
+* For \(w\ge B\) use the oscillation bound. For \(H=T\) or \(w\ge b_H\) with \(w<B\), choose the queue target \(a_J\in[\max(b_H,w),2^\nu\max(b_H,w))\). Then \(\sqrt{V(B/a_J)^p}\le Tw\). When \(w\ge b_H\), \(\sqrt{VN}\ge Tw\) for finite N. When \(H=T\) and \(w<b_H\), the entire \(T a_J\) term is \(O(D)\), even if the finite-arm noise term is smaller than \(Tw\).
+* Otherwise \(H=N<T\). Set **routing threshold** \(b=BN^{-1/p}\) and **geometric target** \(a_J\in[b,2^\nu b)\). This reconciles the exact and rounded conventions. With \(u=\sqrt{V/N}, R=T/N\), the condition \(w<b\) is equivalent to \(e=u/R<b\), and \(F=Nu\). Route \(\delta_t=\max(e,v_t^2/u)\ge b\) to COARSE with target \(a_J\), all other rounds to CLOUD with threshold b. Use this same b in SMOOTH. The coarse queue pays at most \(2^\nu Nu\) in the length-times-scale term, and \((B/a_J)^p\le N\). This explicitly assigns every round even when \(b<a_J\).
+* Pathwise, \(\sum_t\delta_t\le Te+V/u=2Nu\). In fact \(\#\{t:\delta_t\ge h\}\le Nu/h\) for every \(h>0\). If \(e\ge h\) use \(T=Nu/e\), otherwise each counted call has \(v_t^2\ge uh\). Either estimate suffices for the cached region. For sums including a unit cost per band, notably \(\sum_r m_r\), sum only over the deterministic finite set \(z_r<Rb/u\). The smaller random set actually visited needs no conditioning.
+
+Constants may depend on the fixed geometry and kernel. Use dyadic true-gap bands starting at a valid oscillation bound \(C_{\rm osc}B\) if the cloud kernel is not normalized to give range B. The analytic scales remain \(a_j=B2^{-\nu j}\).
+
+## Probability accounting
+
+In ARMS the exponential processes for different labels need not be independent. For fixed labels and fixed precision bins stop each process at its own first crossing and freeze it before a noiseless update. At most one factor changes on each physical call, with conditional multiplier of mean at most one. This proves the joint crossing estimate. The dyadic bin bound gives the exponent \(2^j/64+(A/4)(2k-j-1)_+\log 2\), including negative j. The rank argument controls the union over gap bands. For CLOUD the additional subset union gives at most \((2\sqrt{p_k})^{m_d}\). Its sum is \(O(\sqrt{p_k})\) once \(2\sqrt{p_k}\le1/2\), enough against the pathwise cost \(O(2^kNu)\).
+
+A high shared-index pull increases \(x=P_i\Delta_i^2\) by at least \(\theta\Delta_i/\delta_t\), where \(\theta=\Delta_i/u\). For \(x\ge1\) and empirical error below \(\Delta_i/4\), the radius inequality gives the stronger increment \(\theta\sqrt{x}\exp(x/(32A))\). After a sufficiently large multiple of \(1+\log_+(1/\theta)\), the rescaled x grows at least exponentially at each such step. Other direct updates only increase x. The moderate-precision count and the unit-interval deviation bound of ARMS therefore continue to hold on this selected subsequence. No terminal count should be multiplied by the number of bands for this shared index.
+
+In COARSE, stop the weighted noise process at the block endpoint or horizon, inserting zero increments during pauses. The target precision is fixed by the batch start. The quadratic proxy is at most that target, including a clipped last weight. Cauchy–Schwarz on all but the last call yields the announced count inequality even for an interrupted block. The child-to-parent precision ratio is at most \(2^{2\nu}\) down the spatial tree and exactly two on a terminal revisit. A completed parent has boundedly many immediate child pivot blocks. Thus the square-root part costs at most \(C\sqrt{V\sum_G P_G z_G^2}\) pathwise. The stated second moment times the spatial counts gives \(O((B/a_J)^p)\) for the expected inner sum. Mark starts and batch starts are counted at the first physical observation, never by conditioning on future completion.
+
+## Geometry, terminal calls and the shared tree
+
+The first-visit estimate at \(p=1\) applies through **depth J inclusive** in CLOUD. There is just one geometric fit per cell at J. The chart charging proof in the common-proxy note uses only bounded multiplicity per chart cube and \(g\le C a_j\) on charged visits. It applies to any finite collection of these levels. All later direct terminal calls are accounted for separately. In COARSE the repeated terminal fits at J instead pay the length-times-scale bound. The local-fit multiplier in CLOUD uses \(a_J\), while the direct snapshot threshold uses b. For example, the large-gap cutoff in the terminal argument can be chosen as \(C_*=8K2^\nu\) since \(h_J=K a_J\).
+
+For a fixed label, reaching the last fit and membership of its input group are known before that fit's samples. Hence the fourth-moment estimate for a misleading cap applies once per band for this label, regardless of the size of its cell. At activation the event of a sufficiently high cap is known. The subsequent fresh snapshots obey their conditional tails even though these calls also update the shared precision process. The empirical-deviation charge uses the intersection bound \(\min(\Pr(H_i),e^{-cn})\), which needs no independence. Counting every direct terminal as a bounded-degree child of its geometric parent would be invalid.
+
+For the cache, fix all geometry and tie rules. Within-group filtering and immutable cached scores make each shared cell's input list identical across requesting bands by induction. Resolve completed cached entries without consuming time and compare priorities again before each physical observation. Unfinished groups keep their entry priorities. An individual fresh fit or snapshot has a predictable selection indicator in the full history, including other bands and the coarse queue. Separate band states never require independent histories.
+
+When \(z_1<N^{1/4}\), the early bands use at most \((Nu/b)e^{N^{1/8}}\) physical calls. The number of cached cells is \(O(\sqrt N)\). Their simultaneous failure probability times this deterministic count and oscillation is at most
+\[
+ C Nu\,(B/b)\exp(N^{1/8}-2N^{1/4})=O(Nu).
+\]
+On the complementary event, shared ancestors preserve the near-optimal paths and contribute zero excess. Bound the remaining errors by unconditional stopped-process estimates. Conditioning the later streams on the global success event would be unjustified. A failure can affect shared-index updates used in later bands, but their unconditional martingale estimates already allow every predictable choice of updates.
+
+For \(p<1\), the first uncached scale at \(j_0=\lfloor J/2\rfloor\) satisfies \(a_{j_0}\le C B N^{-1/(2p)}\). The geometric first-visit tail per early band is therefore \(O(BN^{-(1-p)/(2p)})\). Multiplication by \(O(M+1+L(N))\) is harmless, as is the smaller \(Nb\) factor in the terminal count. The tower recurrence gives \(z_{r+2}\ge e^{z_r}\) after the initial step. From the first later band, \(z_r\ge N^{1/4}\) and \(z_r\ge b/u\), so \(L(B/\sqrt V)\le L(z_r)+C_p\). Only \(O_p(M)\) later bands can occur.
+
+## Lower bounds and absorption
+
+LOWER uses a binary event generated from the prefix by the same probability kernel in both models. The hypothetical continuation stops before any observation of the changed arm. Including policy coins in the prefix if needed leaves its KL unchanged. The average prefix bound, denominator in the last half of the tower blocks, and the four-iteration bound on growth all hold. The ordinary-noise change of measure uses Pinsker, which permits the stated direction of KL.
+
+In CLB the shift by \(A/4\) applies only to the repeated-testing family. It leaves at most two positive coefficients. The simulation by a single bumped arm and independent Gaussian completion preserves the conditional law and can only reduce the arm policy's regret. Cloud filling and continuous off-center actions therefore do not circumvent this bound.
+
+For \(p\ge1\), \(E=0\) when \(H=T\), and \(w\ge b_H\) gives \(F\ge T b_H=(T/H)D\). For \(p<1\), set \(x=B/\sqrt V,y=F/B\). If \(F=Tw\) then \(T^p=x^2y^{p+2}\). If \(F=\sqrt{VN}\) and \(H=T\), then \(T\le x^2y^2\). The product and fixed-power inequalities for L and \(L(y)\le y\) give the claimed absorption. At \(p=1\) the intermediate-packing identities follow by substitution of \(r_M^2=B^2/(VM)\). No extra logarithmic factor is needed at the critical dimension.
