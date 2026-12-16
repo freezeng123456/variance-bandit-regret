@@ -1,0 +1,637 @@
+{
+  "red_team_v61": {
+    "anytime_coverage": {
+      "target": 0.95,
+      "convex_mixture_rate": 0.994,
+      "ons_m_safe_rate": 0.988
+    },
+    "stationary_traps": [
+      {
+        "env": "HighVarBern(0.55 vs 0.50)",
+        "v61": {
+          "mean": 182.8,
+          "std": 33.31,
+          "p90": 216.65,
+          "max": 260.5
+        },
+        "avg_resets": 0.0,
+        "avg_false_alarms": 0.0
+      },
+      {
+        "env": "BimodalTrap(0.35 vs 0.28)",
+        "v61": {
+          "mean": 164.58,
+          "std": 27.14,
+          "p90": 207.9,
+          "max": 222.39
+        },
+        "avg_resets": 0.0,
+        "avg_false_alarms": 0.0
+      },
+      {
+        "env": "SkewedTwoPoint(0.04 vs 0.01)",
+        "v61": {
+          "mean": 35.37,
+          "std": 6.28,
+          "p90": 41.04,
+          "max": 51.15
+        },
+        "avg_resets": 0.0,
+        "avg_false_alarms": 0.0
+      },
+      {
+        "env": "StationaryLowVarBernoulli(K=5)",
+        "v61": {
+          "mean": 36.04,
+          "std": 9.58,
+          "p90": 47.28,
+          "max": 61.95
+        },
+        "avg_resets": 0.0,
+        "avg_false_alarms": 0.0
+      }
+    ],
+    "upward_jump_from_suboptimal": {
+      "v61": {
+        "mean": 625.27,
+        "std": 0.44,
+        "p90": 625.75,
+        "max": 625.95
+      },
+      "avg_resets": 1.0
+    }
+  },
+  "benchmarks_v61": [
+    {
+      "env": "MultiSwitchLadder(K=8)",
+      "v61": {
+        "mean": 109.48,
+        "std": 0.88,
+        "p90": 110.76,
+        "max": 111.8
+      },
+      "avg_resets": 0.0
+    },
+    {
+      "env": "ConstantDeceptivePrefix(m=50)",
+      "v61": {
+        "mean": 123.69,
+        "std": 0.82,
+        "p90": 124.5,
+        "max": 125.4
+      },
+      "avg_resets": 0.0
+    },
+    {
+      "env": "LowVarGaussianTinyGap(K=10)",
+      "v61": {
+        "mean": 88.5,
+        "std": 1.94,
+        "p90": 91.08,
+        "max": 92.48
+      },
+      "avg_resets": 0.0
+    },
+    {
+      "env": "LongDecep(m=25, r=inf)",
+      "v61": {
+        "mean": 3085.23,
+        "std": 1236.61,
+        "p90": 4078.4,
+        "max": 4078.4
+      },
+      "avg_resets": 0.0
+    }
+  ],
+  "elapsed_sec": 160.1,
+  "frozen_v6_checks": [
+    {
+      "name": "frozen_v6_assert_L79",
+      "category": "frozen_v6_threshold",
+      "threshold": "cov_mix_rate >= 1.0 - delta",
+      "actual": true,
+      "passed": true,
+      "detail": "Convex mixture coverage too low: 0.994"
+    },
+    {
+      "name": "frozen_v6_assert_L80",
+      "category": "frozen_v6_threshold",
+      "threshold": "cov_ons_rate >= 1.0 - delta",
+      "actual": true,
+      "passed": true,
+      "detail": "ONS m-safe coverage too low: 0.988"
+    },
+    {
+      "name": "frozen_v6_assert_L106",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(resets) == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "False hard reset on HighVarBern(0.55 vs 0.50): 0"
+    },
+    {
+      "name": "frozen_v6_assert_L107",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(falses) / n_trials <= 0.10",
+      "actual": true,
+      "passed": true,
+      "detail": "Excessive false alarms on HighVarBern(0.55 vs 0.50): 0.0"
+    },
+    {
+      "name": "frozen_v6_assert_L108",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "HighVarBern(0.55 vs 0.50) regret 182.8 > 198.0"
+    },
+    {
+      "name": "frozen_v6_assert_L106",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(resets) == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "False hard reset on BimodalTrap(0.35 vs 0.28): 0"
+    },
+    {
+      "name": "frozen_v6_assert_L107",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(falses) / n_trials <= 0.10",
+      "actual": true,
+      "passed": true,
+      "detail": "Excessive false alarms on BimodalTrap(0.35 vs 0.28): 0.0"
+    },
+    {
+      "name": "frozen_v6_assert_L108",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "BimodalTrap(0.35 vs 0.28) regret 164.58 > 190.0"
+    },
+    {
+      "name": "frozen_v6_assert_L106",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(resets) == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "False hard reset on SkewedTwoPoint(0.04 vs 0.01): 0"
+    },
+    {
+      "name": "frozen_v6_assert_L107",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(falses) / n_trials <= 0.10",
+      "actual": true,
+      "passed": true,
+      "detail": "Excessive false alarms on SkewedTwoPoint(0.04 vs 0.01): 0.0"
+    },
+    {
+      "name": "frozen_v6_assert_L108",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "SkewedTwoPoint(0.04 vs 0.01) regret 35.37 > 120.0"
+    },
+    {
+      "name": "frozen_v6_assert_L106",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(resets) == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "False hard reset on StationaryLowVarBernoulli(K=5): 0"
+    },
+    {
+      "name": "frozen_v6_assert_L107",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(falses) / n_trials <= 0.10",
+      "actual": true,
+      "passed": true,
+      "detail": "Excessive false alarms on StationaryLowVarBernoulli(K=5): 0.0"
+    },
+    {
+      "name": "frozen_v6_assert_L108",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "StationaryLowVarBernoulli(K=5) regret 36.04 > 48.0"
+    },
+    {
+      "name": "frozen_v6_assert_L134",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "MultiSwitchLadder(K=8) regret 109.48 > 135.0"
+    },
+    {
+      "name": "frozen_v6_assert_L134",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "ConstantDeceptivePrefix(m=50) regret 123.69 > 125.0"
+    },
+    {
+      "name": "frozen_v6_assert_L134",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": true,
+      "passed": true,
+      "detail": "LowVarGaussianTinyGap(K=10) regret 88.5 > 100.0"
+    },
+    {
+      "name": "frozen_v6_assert_L134",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"mean\"] <= max_mean_regret",
+      "actual": false,
+      "passed": false,
+      "detail": "LongDecep(m=25, r=inf) regret 3085.23 > 210.0"
+    },
+    {
+      "name": "frozen_v6_assert_L136",
+      "category": "frozen_v6_threshold",
+      "threshold": "summ[\"max\"] <= 290.0",
+      "actual": false,
+      "passed": false,
+      "detail": "LongDecep max regret 4078.4 > 290.0"
+    },
+    {
+      "name": "frozen_v6_assert_L153",
+      "category": "frozen_v6_threshold",
+      "threshold": "sum(jump_resets) >= 10",
+      "actual": true,
+      "passed": true,
+      "detail": "Failed to detect upward jump: resets=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    {
+      "name": "frozen_v6_assert_L154",
+      "category": "frozen_v6_threshold",
+      "threshold": "jump_summ[\"mean\"] < 550.0",
+      "actual": false,
+      "passed": false,
+      "detail": "Upward jump regret too high: {'mean': 625.27, 'std': 0.44, 'p90': 625.75, 'max': 625.95}"
+    }
+  ],
+  "original_baseline_audit": {
+    "repo": "variance-bandit-regret",
+    "original_problem_alignment": {
+      "aligned": true,
+      "summary": "Aligned with original README variance-budget & deceptive/jump bandit regret problem."
+    },
+    "comparisons": {
+      "stationary_low_var_trap": {
+        "KL-UCB": {
+          "mean_regret": 67.38,
+          "std_regret": 1.0376,
+          "max_regret": 69.25,
+          "runtime_ms": 147.008
+        },
+        "UCB-V": {
+          "mean_regret": 69.24,
+          "std_regret": 0.7826,
+          "max_regret": 70.45,
+          "runtime_ms": 6.349
+        },
+        "MOSS": {
+          "mean_regret": 40.71,
+          "std_regret": 1.0037,
+          "max_regret": 42.55,
+          "runtime_ms": 6.177
+        },
+        "v6.1_frozen": {
+          "mean_regret": 35.42,
+          "std_regret": 0.7118,
+          "max_regret": 36.7,
+          "runtime_ms": 108.265
+        },
+        "v5.1_old": {
+          "mean_regret": 37.71,
+          "std_regret": 0.8194,
+          "max_regret": 38.75,
+          "runtime_ms": 43.862
+        },
+        "v4.1_old": {
+          "mean_regret": 37.14,
+          "std_regret": 0.4893,
+          "max_regret": 37.6,
+          "runtime_ms": 11.079
+        }
+      },
+      "stationary_ladder": {
+        "KL-UCB": {
+          "mean_regret": 70.416,
+          "std_regret": 5.227,
+          "max_regret": 80.3,
+          "runtime_ms": 175.695
+        },
+        "UCB-V": {
+          "mean_regret": 105.926,
+          "std_regret": 2.9416,
+          "max_regret": 109.48,
+          "runtime_ms": 6.893
+        },
+        "MOSS": {
+          "mean_regret": 45.664,
+          "std_regret": 3.454,
+          "max_regret": 50.92,
+          "runtime_ms": 7.554
+        },
+        "v6.1_frozen": {
+          "mean_regret": 51.402,
+          "std_regret": 0.5812,
+          "max_regret": 52.03,
+          "runtime_ms": 94.924
+        },
+        "v5.1_old": {
+          "mean_regret": 66.344,
+          "std_regret": 1.9133,
+          "max_regret": 69.51,
+          "runtime_ms": 39.989
+        },
+        "v4.1_old": {
+          "mean_regret": 58.308,
+          "std_regret": 3.0542,
+          "max_regret": 63.79,
+          "runtime_ms": 12.19
+        }
+      },
+      "deceptive_prefix_to_high_var_suffix": {
+        "KL-UCB": {
+          "mean_regret": 21.374,
+          "std_regret": 1.2044,
+          "max_regret": 23.31,
+          "runtime_ms": 127.199
+        },
+        "UCB-V": {
+          "mean_regret": 25.776,
+          "std_regret": 1.0532,
+          "max_regret": 27.57,
+          "runtime_ms": 6.351
+        },
+        "MOSS": {
+          "mean_regret": 19.702,
+          "std_regret": 1.1272,
+          "max_regret": 21.7,
+          "runtime_ms": 6.479
+        },
+        "v6.1_frozen": {
+          "mean_regret": 22.048,
+          "std_regret": 3.8031,
+          "max_regret": 27.65,
+          "runtime_ms": 84.522
+        },
+        "v5.1_old": {
+          "mean_regret": 23.302,
+          "std_regret": 3.9801,
+          "max_regret": 28.2,
+          "runtime_ms": 46.682
+        },
+        "v4.1_old": {
+          "mean_regret": 18.294,
+          "std_regret": 0.9235,
+          "max_regret": 19.59,
+          "runtime_ms": 12.942
+        }
+      },
+      "upward_jump_regime": {
+        "KL-UCB": {
+          "mean_regret": 44.856,
+          "std_regret": 1.0395,
+          "max_regret": 46.79,
+          "runtime_ms": 153.603
+        },
+        "UCB-V": {
+          "mean_regret": 61.326,
+          "std_regret": 1.3707,
+          "max_regret": 63.99,
+          "runtime_ms": 6.965
+        },
+        "MOSS": {
+          "mean_regret": 254.44,
+          "std_regret": 107.7987,
+          "max_regret": 309.4,
+          "runtime_ms": 6.78
+        },
+        "v6.1_frozen": {
+          "mean_regret": 39.736,
+          "std_regret": 6.2045,
+          "max_regret": 49.59,
+          "runtime_ms": 90.458
+        },
+        "v5.1_old": {
+          "mean_regret": 44.388,
+          "std_regret": 4.2027,
+          "max_regret": 51.81,
+          "runtime_ms": 43.625
+        },
+        "v4.1_old": {
+          "mean_regret": 40.914,
+          "std_regret": 5.5248,
+          "max_regret": 48.54,
+          "runtime_ms": 13.0
+        }
+      }
+    },
+    "checks": [
+      {
+        "name": "original_problem_alignment",
+        "category": "alignment",
+        "threshold": "v6.1 directly addresses variance-budget & non-stationary bandit regret",
+        "actual": "aligned",
+        "passed": true,
+        "detail": "v6.1 run_bm_kl_glr_v61 targets the original variance-budget bandit problem directly."
+      },
+      {
+        "name": "stationary_low_var_trap_v6_vs_KL-UCB",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * KL-UCB (70.75)",
+        "actual": 35.42,
+        "passed": true,
+        "detail": "v6.1=35.42 vs KL-UCB=67.38"
+      },
+      {
+        "name": "stationary_low_var_trap_v6_vs_UCB-V",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * UCB-V (72.7)",
+        "actual": 35.42,
+        "passed": true,
+        "detail": "v6.1=35.42 vs UCB-V=69.24"
+      },
+      {
+        "name": "stationary_low_var_trap_v6_vs_MOSS",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * MOSS (42.75)",
+        "actual": 35.42,
+        "passed": true,
+        "detail": "v6.1=35.42 vs MOSS=40.71"
+      },
+      {
+        "name": "stationary_low_var_trap_v6_vs_v5.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v5.1_old (39.6)",
+        "actual": 35.42,
+        "passed": true,
+        "detail": "v6.1=35.42 vs v5.1_old=37.71"
+      },
+      {
+        "name": "stationary_low_var_trap_v6_vs_v4.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v4.1_old (39.0)",
+        "actual": 35.42,
+        "passed": true,
+        "detail": "v6.1=35.42 vs v4.1_old=37.14"
+      },
+      {
+        "name": "stationary_ladder_v6_vs_KL-UCB",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * KL-UCB (73.94)",
+        "actual": 51.402,
+        "passed": true,
+        "detail": "v6.1=51.40 vs KL-UCB=70.42"
+      },
+      {
+        "name": "stationary_ladder_v6_vs_UCB-V",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * UCB-V (111.22)",
+        "actual": 51.402,
+        "passed": true,
+        "detail": "v6.1=51.40 vs UCB-V=105.93"
+      },
+      {
+        "name": "stationary_ladder_v6_vs_MOSS",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * MOSS (47.95)",
+        "actual": 51.402,
+        "passed": false,
+        "detail": "v6.1=51.40 vs MOSS=45.66"
+      },
+      {
+        "name": "stationary_ladder_v6_vs_v5.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v5.1_old (69.66)",
+        "actual": 51.402,
+        "passed": true,
+        "detail": "v6.1=51.40 vs v5.1_old=66.34"
+      },
+      {
+        "name": "stationary_ladder_v6_vs_v4.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v4.1_old (61.22)",
+        "actual": 51.402,
+        "passed": true,
+        "detail": "v6.1=51.40 vs v4.1_old=58.31"
+      },
+      {
+        "name": "deceptive_prefix_to_high_var_suffix_v6_vs_KL-UCB",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * KL-UCB (22.44)",
+        "actual": 22.048,
+        "passed": true,
+        "detail": "v6.1=22.05 vs KL-UCB=21.37"
+      },
+      {
+        "name": "deceptive_prefix_to_high_var_suffix_v6_vs_UCB-V",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * UCB-V (27.06)",
+        "actual": 22.048,
+        "passed": true,
+        "detail": "v6.1=22.05 vs UCB-V=25.78"
+      },
+      {
+        "name": "deceptive_prefix_to_high_var_suffix_v6_vs_MOSS",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * MOSS (20.69)",
+        "actual": 22.048,
+        "passed": false,
+        "detail": "v6.1=22.05 vs MOSS=19.70"
+      },
+      {
+        "name": "deceptive_prefix_to_high_var_suffix_v6_vs_v5.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v5.1_old (24.47)",
+        "actual": 22.048,
+        "passed": true,
+        "detail": "v6.1=22.05 vs v5.1_old=23.30"
+      },
+      {
+        "name": "deceptive_prefix_to_high_var_suffix_v6_vs_v4.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v4.1_old (19.21)",
+        "actual": 22.048,
+        "passed": false,
+        "detail": "v6.1=22.05 vs v4.1_old=18.29"
+      },
+      {
+        "name": "upward_jump_regime_v6_vs_KL-UCB",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * KL-UCB (47.1)",
+        "actual": 39.736,
+        "passed": true,
+        "detail": "v6.1=39.74 vs KL-UCB=44.86"
+      },
+      {
+        "name": "upward_jump_regime_v6_vs_UCB-V",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * UCB-V (64.39)",
+        "actual": 39.736,
+        "passed": true,
+        "detail": "v6.1=39.74 vs UCB-V=61.33"
+      },
+      {
+        "name": "upward_jump_regime_v6_vs_MOSS",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * MOSS (267.16)",
+        "actual": 39.736,
+        "passed": true,
+        "detail": "v6.1=39.74 vs MOSS=254.44"
+      },
+      {
+        "name": "upward_jump_regime_v6_vs_v5.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v5.1_old (46.61)",
+        "actual": 39.736,
+        "passed": true,
+        "detail": "v6.1=39.74 vs v5.1_old=44.39"
+      },
+      {
+        "name": "upward_jump_regime_v6_vs_v4.1_old",
+        "category": "baseline_comparison",
+        "threshold": "v6.1_regret <= 1.05 * v4.1_old (42.96)",
+        "actual": 39.736,
+        "passed": true,
+        "detail": "v6.1=39.74 vs v4.1_old=40.91"
+      }
+    ],
+    "summary": {
+      "passed": 18,
+      "failed": 3,
+      "total": 21,
+      "failures": [
+        "stationary_ladder_v6_vs_MOSS",
+        "deceptive_prefix_to_high_var_suffix_v6_vs_MOSS",
+        "deceptive_prefix_to_high_var_suffix_v6_vs_v4.1_old"
+      ]
+    }
+  },
+  "verification_summary": {
+    "frozen_v6_passed": 18,
+    "frozen_v6_failed": 3,
+    "frozen_v6_total": 21,
+    "audit_passed": 18,
+    "audit_failed": 3,
+    "audit_total": 21,
+    "original_problem_aligned": true,
+    "frozen_v6_failed_names": [
+      "frozen_v6_assert_L134",
+      "frozen_v6_assert_L136",
+      "frozen_v6_assert_L154"
+    ],
+    "audit_failed_names": [
+      "stationary_ladder_v6_vs_MOSS",
+      "deceptive_prefix_to_high_var_suffix_v6_vs_MOSS",
+      "deceptive_prefix_to_high_var_suffix_v6_vs_v4.1_old"
+    ]
+  }
+}
